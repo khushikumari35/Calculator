@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Grade Calculator</title>
+    <style>
+        /* Modern CSS Reset & Dynamic Gradient Background */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        /* Glassmorphism Card Container */
+        .calculator-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            text-align: center;
+            color: #ffffff;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Smooth Input Fields */
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            outline: none;
+            font-size: 16px;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        input:focus {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Vibrant Call-to-Action Button */
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            border: none;
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.6);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        /* Beautiful Result Presentation */
+        #result {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            font-size: 16px;
+            line-height: 1.8;
+            text-align: left;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease;
+        }
+
+        /* Class applied via JS to smoothly fade in results */
+        #result.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 6px 0;
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+        }
+
+        .badge {
+            padding: 2px 10px;
+            border-radius: 6px;
+            font-weight: 800;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator-card">
+        <h2>Student Grade Calculator</h2>
+
+        <div class="input-group">
+            <input type="number" id="m1" placeholder="Subject 1">
+        </div>
+        <div class="input-group">
+            <input type="number" id="m2" placeholder="Subject 2">
+        </div>
+        <div class="input-group">
+            <input type="number" id="m3" placeholder="Subject 3">
+        </div>   
+        <div class="input-group">
+            <input type="number" id="m4" placeholder="Subject 4">
+        </div>
+        <div class="input-group">
+            <input type="number" id="m5" placeholder="Subject 5">
+        </div>
+
+        <button onclick="calculateGrade()">Calculate</button>
+
+        <div id="result"></div>
+    </div>
+
+<script>
+    function calculateGrade() {
+        let m1 = Number(document.getElementById("m1").value);
+        let m2 = Number(document.getElementById("m2").value);
+        let m3 = Number(document.getElementById("m3").value);
+        let m4 = Number(document.getElementById("m4").value);
+        let m5 = Number(document.getElementById("m5").value);
+
+        let total = m1 + m2 + m3 + m4 + m5;
+        let percentage = total / 5;
+
+        let grade;
+        
+        if (percentage >= 90) {
+            grade = "A+";
+        } else if (percentage >= 80) {
+            grade = "A";
+        } else if (percentage >= 70) {
+            grade = "B";
+        } else if (percentage >= 60) {
+            grade = "C";
+        } else if (percentage >= 40) {
+            grade = "D";
+        } else {
+            grade = "Fail";
+        }
+
+        // Fixed the missing `<` on the third row and added standard result rows
+        let resultDiv = document.getElementById("result");
+        resultDiv.innerHTML =
+            "<div class='result-row'><span>Total Marks:</span> <strong>" + total + "</strong></div>" +
+            "<div class='result-row'><span>Percentage:</span> <strong>" + percentage.toFixed(2) + "%</strong></div>" +
+            "<div class='result-row'><span>Grade:</span> <strong class='badge'>" + grade + "</strong></div>";
+        
+        // Triggers your smooth CSS animation
+        resultDiv.classList.add("show");
+    }
+</script>
+    
+</body>
+</html>
